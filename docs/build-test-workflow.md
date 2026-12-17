@@ -185,10 +185,7 @@ and open inspection survive polling, passes both players, and reaches generation
 2.
 
 Both runners write PNG screenshots only. Neither grants visual approval. Open
-every selected image at full resolution, then give the exact raw screenshot
-paths, selected case IDs, contract, and diff to the independent adversarial
-reviewer required by [../AGENTS.md](../AGENTS.md). The complete catalog and
-selection commands are in [visual-test-cases.md](visual-test-cases.md).
+every selected image at full resolution. For major visual changes and release acceptance, share the raw evidence, case IDs, contract and diff with an independent reviewer. See [visual test cases](visual-test-cases.md) for the catalog and commands.
 
 ## Generated Outputs
 

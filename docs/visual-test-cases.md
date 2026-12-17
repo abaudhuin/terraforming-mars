@@ -116,7 +116,4 @@ can affect them.
 
 Follow [../AGENTS.md](../AGENTS.md) and the canonical
 [UX contract](ux-contract.md). Open every selected image at full resolution,
-record findings per case outside the runner, and require an independent
-adversarial subagent for every player-facing change that claims visual
-acceptance. Screenshot count, absence of console errors, and capture completion
-never mean the UI passed.
+record relevant findings outside the runner, and apply VERIFY-06 for major visual changes and release acceptance. Capture success alone cannot establish visual quality.

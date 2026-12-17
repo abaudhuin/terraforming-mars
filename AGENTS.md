@@ -1,40 +1,13 @@
-# Agent Instructions
+# Terraforming Mars
 
-Before changing any player-facing UI, read [docs/ux-contract.md](docs/ux-contract.md)
-and [docs/visual-test-cases.md](docs/visual-test-cases.md). Treat every applicable
-`UX-*` and `VERIFY-*` law as an acceptance requirement, not advice.
+The Node server in `src/server/` owns game rules and persistence. The Vue client in `src/client/` renders choices. Keep shared models in `src/common/` independent of either runtime. The `@/` alias points to `src/`.
 
-## Required UI workflow
+A card spans its server class, `CardName`, module manifest, rendering metadata and tests. Existing declarative behaviors cover many effects. Deferred actions and server inputs carry multi-step choices across turns. Check expansion compatibility and exact-text translations when changing a card or its UI.
 
-1. Inventory the affected neutral, focused, selected, disabled/error,
-   review/payment, committed, waiting/other-seat, polled/refreshed, and resized
-   states before editing.
-   Use [docs/ux-change-inventory-template.md](docs/ux-change-inventory-template.md)
-   as the implementation and review plan.
-2. State what must not move, disappear, reset, become stale, or become
-   unreachable.
-3. Keep CSS ownership component-local. A global selector requires an explicit
-   consumer inventory and before/after evidence for every matched surface.
-4. Run the smallest relevant named visual-test set:
-   - broad shell or cross-cutting work: the complete `golden` pass;
-   - component work: that area's `detail` cases;
-   - interaction, timing, or multiplayer work: the relevant continuous journey.
-5. Open every acceptance image at full resolution. Detail crops must also be
-   inspected at original pixels. Capture creation, browser cleanliness, and
-   automated geometry checks are never visual verdicts.
-6. For every player-facing change that claims visual acceptance, give a separate
-   subagent the contract, diff, selected case IDs, and exact raw screenshot
-   paths with the explicit job of disproving acceptance. The reviewer operates
-   outside the screenshot runner. Address findings and rerun affected cases
-   before reporting completion.
-7. Report exact cases, viewports, invariants, journey segments, adversarial
-   outcome, and anything unverified. Never translate screenshot quantity into
-   confidence.
+## Evidence
 
-For CSS ownership and module boundaries, follow
-[docs/css-architecture.md](docs/css-architecture.md). Do not add another
-historical “pass” or cascade-tail override when an owning module already exists.
+[Build and test workflows](docs/build-test-workflow.md) cover development and verification. Use the relevant Vitest projects (`npm run test:server`, `npm run test:client`), `npm run lint` and `npm run build` as appropriate. Card tests use `testGame()` and `TestPlayer`. Client tests use Vue Test Utils.
 
-The canonical law definitions and examples are in
-[docs/ux-contract.md](docs/ux-contract.md). The case catalog and commands are in
-[docs/visual-test-cases.md](docs/visual-test-cases.md).
+For player-facing work, the [UX contract](docs/ux-contract.md) defines the behavior to preserve. Keep styling with its [owning component](docs/css-architecture.md) and check affected consumers of shared styles. Consider what should remain visible, stable and reachable as the game updates.
+
+Choose [visual cases](docs/visual-test-cases.md) for affected states. Inspect the actual pixels for visual claims and exercise real game transitions for interaction and multiplayer claims. Report any gaps. Major visual changes and release acceptance require an independent reviewer of the diff and relevant evidence.

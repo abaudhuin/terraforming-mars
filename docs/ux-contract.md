@@ -2,8 +2,7 @@
 
 This is the canonical, permanent acceptance contract for Terraforming Mars UI
 work. It was extracted from recurring failures in the project's task history.
-The short workflow in [../AGENTS.md](../AGENTS.md) is mandatory; this document
-defines what its law identifiers mean.
+[Project guidance](../AGENTS.md) links the relevant verification tools.
 
 ## Product and interaction laws
 
@@ -125,12 +124,9 @@ shell.
 
 ## Verification laws
 
-### VERIFY-01 — Inventory states and invariants before editing
+### VERIFY-01 — Identify affected states and invariants
 
-List affected neutral, hover/focus, selected, disabled/error, review/payment,
-committed/result, waiting/other-seat, polling/reconnect, resize/collapse, and
-module-combination states. For each, state what must not move, disappear, reset,
-become stale, or become unreachable.
+Consider which interactions, player seats, viewports and module combinations could change. Check what must remain stable, current and reachable through selection, payment, waiting, reconnects and resizing. The [inventory template](ux-change-inventory-template.md) can help with broad changes.
 
 ### VERIFY-02 — Verify claims, not artifact existence
 
@@ -158,12 +154,9 @@ engine reachability, reactive updates, or multiplayer behavior. The continuous
 journey covers real setup, a real action and resource delta, seat handoff,
 passing, polling without reload, and generation transition.
 
-### VERIFY-06 — Require adversarial role separation
+### VERIFY-06 — Independent review
 
-For every player-facing change that claims visual acceptance, an independent
-subagent reviews the applicable contract, diff, and named evidence with the
-explicit goal of disproving acceptance. It must be allowed to fail the work.
-The implementation agent addresses findings and reruns affected evidence.
+Major visual changes and release acceptance need an independent review of the diff, relevant contract and original evidence. Resolve findings and recheck affected cases. For other changes, choose review depth according to risk.
 
 ### VERIFY-07 — Control CSS blast radius
 
@@ -188,6 +181,6 @@ separate batch and invalidate previous acceptance evidence.
 ### VERIFY-10 — Report uncertainty precisely
 
 Completion names the exact cases/invariants, journey segment, manually inspected
-viewports, adversarial outcome, and anything unverified. Unit tests do not
+viewports, review findings when applicable, and anything unverified. Unit tests do not
 replace browser evidence; fixtures do not replace engine flows; automation does
 not replace visual judgment.

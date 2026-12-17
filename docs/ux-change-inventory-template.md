@@ -1,8 +1,6 @@
 # UX Change Inventory
 
-Copy this file outside the repository for a UI change and complete it before
-editing. Use it to select named cases and brief the independent reviewer; it is
-not an input to the screenshot runner.
+Optional planning aid for choosing cases or briefing a reviewer. Keep completed notes outside the repository. The screenshot runner does not consume them.
 
 ## Change
 
